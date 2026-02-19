@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>aku cinta dayu | By wahid</title>
+  <style>
+    html, body {
+      background: #000;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden; 
+      position: fixed; 
+      font-family: 'Dosis', sans-serif;
+    }
+
+    #ui {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+
+    .love {
+      position: absolute;
+      top: 0;
+      left: 0;
+      margin: -225px 0 0 -265px; 
+    }
+
+    .love_word {
+      color: #ea80b0;
+      font-size: 1.1rem;
+      transform: translateY(-100%) rotateZ(-30deg);
+      font-family: "Dosis", sans-serif;
+      text-shadow: 0 0 10px #fff;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+
+    .love_horizontal {
+      animation: horizontal 10000ms infinite alternate ease-in-out;
+    }
+
+    .love_vertical {
+      animation: vertical 20000ms infinite linear;
+    }
+
+    @keyframes horizontal {
+      from { transform: translateX(0px); }
+      to { transform: translateX(450px); }
+    }
+
+    @keyframes vertical {
+      0% { transform: translateY(180px); }
+      10% { transform: translateY(45px); }
+      15% { transform: translateY(4.5px); }
+      18% { transform: translateY(0px); }
+      20% { transform: translateY(4.5px); }
+      22% { transform: translateY(34.61538px); }
+      24% { transform: translateY(64.28571px); }
+      25% { transform: translateY(112.5px); }
+      26% { transform: translateY(64.28571px); }
+      28% { transform: translateY(34.61538px); }
+      30% { transform: translateY(4.5px); }
+      32% { transform: translateY(0px); }
+      35% { transform: translateY(4.5px); }
+      40% { transform: translateY(45px); }
+      50% { transform: translateY(180px); }
+      71% { transform: translateY(428.57143px); }
+      72.5% { transform: translateY(441.17647px); }
+      75% { transform: translateY(450px); }
+      77.5% { transform: translateY(441.17647px); }
+      79% { transform: translateY(428.57143px); }
+      100% { transform: translateY(180px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="ui"></div>
+
+  <script>
+    const container = document.getElementById('ui');
+    const totalElements = 100; 
+    const delayStep = -300; 
+
+    for (let i = 0; i < totalElements; i++) {
+      const loveDiv = document.createElement('div');
+      loveDiv.classList.add('love');
+
+      const horizontalDiv = document.createElement('div');
+      horizontalDiv.classList.add('love_horizontal');
+
+      const verticalDiv = document.createElement('div');
+      verticalDiv.classList.add('love_vertical');
+
+      const wordDiv = document.createElement('div');
+      wordDiv.classList.add('love_word');
+      wordDiv.textContent = "aku cinta dayu";
+
+      const delayTime = (i * delayStep) + 'ms';
+      horizontalDiv.style.animationDelay = delayTime;
+      verticalDiv.style.animationDelay = delayTime;
+
+      verticalDiv.appendChild(wordDiv);
+      horizontalDiv.appendChild(verticalDiv);
+      loveDiv.appendChild(horizontalDiv);
+      container.appendChild(loveDiv);
+    }
+  </script>
+</body>
+</html>
